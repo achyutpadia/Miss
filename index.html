@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorryyyyy Kavyaa 🥺</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+    background-size: 400% 400%;
+    animation: bg 10s ease infinite;
+}
+
+@keyframes bg {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+
+.container {
+    padding: 20px;
+}
+
+h1 {
+    margin-top: 40px;
+    font-size: 2.5em;
+}
+
+/* Message */
+#message {
+    width: 85%;
+    margin: auto;
+    font-size: 1.2em;
+    line-height: 1.8;
+    min-height: 120px;
+}
+
+/* SINGLE HUG GIF */
+.hug {
+    margin-top: 30px;
+}
+
+.hug img {
+    width: 200px;
+    animation: pop 1.5s ease;
+}
+
+@keyframes pop {
+    0% {transform: scale(0.5); opacity:0;}
+    100% {transform: scale(1); opacity:1;}
+}
+
+/* Buttons */
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+
+/* Gift */
+.gift-box {
+    margin-top: 25px;
+    padding: 15px;
+    background: #ff6f91;
+    color: white;
+    border-radius: 15px;
+    cursor: pointer;
+    display: inline-block;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {transform: scale(1);}
+    50% {transform: scale(1.1);}
+    100% {transform: scale(1);}
+}
+
+#giftContent {
+    display: none;
+    margin-top: 20px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(0); opacity:1;}
+    100% {transform: translateY(-100vh); opacity:0;}
+}
+
+#response {
+    margin-top: 20px;
+    font-size: 1.3em;
+    color: #ff4d6d;
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>I'm Really reallyyy Sorry for unitentionally hurting youu🥺🥺</h1>
+
+<p id="message"></p>
+
+<!-- SINGLE HUGGING PUPPY GIF -->
+<div class="hug">
+    <img src="https://media.giphy.com/media/l2QDM9Jnim1YVILXa/giphy.gif">
+</div>
+
+<button onclick="forgive()">Will you forgive me pleaseeee? 😭💖</button>
+
+<div id="response">Promiseeeee badhuu thikk kari daiss buss tu durr naa tha amm (jiv cho maru sacheee) 😭</div>
+
+<!-- Gift -->
+<div class="gift-box" onclick="openGift()">🎁 Tap to open your surprise</div>
+
+<div id="giftContent">
+    <h2>For You ❤️</h2>
+    <p>
+        I know I hurt you… and I hate that I did  
+        It was never intentional… just a misunderstanding 
+        But still… I’m really sorry
+        Pleasee yaaarr utavad naa kr aavu decide krvama..
+        Achyut j che e tara emotinal backend support thi che
+        Mara mind ma evu hatu k vandho nathi kem k te j mne kidhu tu k achyut hamna aavu rese jyrr hu vache rototo tyr
+        pachi evu thyu k vn thodo time che...pn noti khabr tu mask laagadi ne badhu kess...all things just pile up in both and this happend
+        <br><br>
+        I miss you… I miss us… please come back ❤️
+    </p>
+</div>
+
+<br>
+<button onclick="toggleMusic()">🎵 Music</button>
+
+<audio id="music" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+</div>
+
+<script>
+// Typing message
+const text = "I never wanted to hurt you… not even a little. It was just a misunderstanding, but I know it still affected you. And that hurts me too. You mean everything to me… please forgive me ❤️";
+let i = 0;
+
+function typing(){
+    if(i < text.length){
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 35);
+    }
+}
+typing();
+
+// Hearts
+setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (10 + Math.random()*20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+},400);
+
+// Button
+function forgive(){
+    document.getElementById("response").style.display="block";
+}
+
+// Gift
+function openGift(){
+    document.querySelector(".gift-box").style.display="none";
+    document.getElementById("giftContent").style.display="block";
+
+    for(let i=0;i<25;i++){
+        let heart = document.createElement("div");
+        heart.innerHTML="💖";
+        heart.style.position="fixed";
+        heart.style.left="50%";
+        heart.style.top="50%";
+        heart.style.transform=`translate(${Math.random()*300-150}px, ${Math.random()*300-150}px)`;
+        document.body.appendChild(heart);
+
+        setTimeout(()=>heart.remove(),1200);
+    }
+}
+
+// Music
+let music = document.getElementById("music");
+let play = false;
+
+function toggleMusic(){
+    if(!play){
+        music.play();
+        play = true;
+    } else {
+        music.pause();
+        play = false;
+    }
+}
+</script>
+
+</body>
+</html>
